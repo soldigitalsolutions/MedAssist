@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="es" class="h-full bg-slate-50">
+<html lang="es" class="h-full bg-slate-100">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MedAssist AI - Asistente Médico & Optimizador Clínico</title>
+    <meta name="theme-color" content="#0f172a">
+    <meta name="description" content="MedAssist AI Pro - Medical Solutions by EPamar. Asistente de consulta externa, optimizador de prescripciones, CIE-10 y síntesis clínica.">
+    <title>MedAssist AI Pro · Medical Solutions | by EPamar</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -25,6 +27,7 @@
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
                         mono: ['Fira Code', 'monospace'],
+                        brand: ['Georgia', 'Times New Roman', 'serif'],
                     }
                 }
             }
@@ -47,7 +50,6 @@
         .drop-zone--over { border-color: #0284c7; background-color: #f0f7ff; }
         .code-output { font-family: 'Fira Code', monospace; }
 
-        /* Custom Breathing Heart Animation */
         @keyframes heartbeat {
             0% { transform: scale(1); }
             15% { transform: scale(1.15); }
@@ -62,42 +64,47 @@
         }
     </style>
 </head>
-<body class="h-full bg-slate-100 text-slate-800 flex flex-col overflow-hidden">
+<body class="h-full bg-slate-100 text-slate-800 flex flex-col overflow-x-hidden md:overflow-hidden">
 
     <!-- Top Navigation Header -->
-    <header class="bg-slate-900 text-white border-b border-slate-800 shadow-lg flex-shrink-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <!-- Logo & Title with Realistic Beating Heart & Stethoscope + by EPamar -->
-                <div class="flex items-center space-x-3">
-                    <div class="relative w-12 h-12 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-sky-500/20 overflow-hidden">
-                        <!-- Larger Realistic Beating Heart SVG / Icon Layer -->
+    <header class="bg-slate-900 text-white border-b border-sky-900/60 shadow-lg flex-shrink-0 z-30">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between min-h-[4rem] py-2 gap-2">
+                <!-- Logo & Title -->
+                <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
+                    <div class="relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-sky-500/20 overflow-hidden flex-shrink-0">
                         <div class="absolute inset-0 flex items-center justify-center animate-heartbeat">
-                            <svg class="w-8 h-8 text-rose-300 drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)]" viewBox="0 0 24 24" fill="currentColor">
+                            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-sky-200 drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)]" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                             </svg>
                         </div>
-                        <!-- Stethoscope Layer Overlaid (Smaller on top) -->
-                        <i class="fa-solid fa-stethoscope text-sm text-white absolute drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] z-10"></i>
+                        <i class="fa-solid fa-stethoscope text-xs sm:text-sm text-white absolute drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] z-10"></i>
                     </div>
-                    <div>
-                        <h1 class="font-bold text-lg leading-tight tracking-tight flex items-center gap-2 flex-wrap">
-                            MedAssist <span class="text-xs bg-sky-500/20 text-sky-300 font-semibold px-2 py-0.5 rounded-full border border-sky-500/30">AI Pro</span>
-                            <span class="text-xs font-normal text-slate-400 tracking-wide font-sans">by EPamar</span>
+                    <div class="min-w-0">
+                        <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                            <span>MedAssist</span>
+                            <span class="text-[11px] sm:text-xs bg-sky-500/20 text-sky-300 font-semibold px-2 py-0.5 rounded-full border border-sky-400/30">Medical Solutions</span>
+                            <span class="text-[11px] sm:text-xs font-normal text-sky-200/80 tracking-wide font-sans">by EPamar</span>
                         </h1>
-                        <p class="text-xs text-slate-400">Asistente Personal de Consulta Externa & Optimizador Clínico</p>
+                        <p class="text-[11px] sm:text-xs text-slate-400 truncate">Asistente de Consulta Externa & Optimizador Clínico</p>
                     </div>
                 </div>
 
-                <!-- API Key Status / Global Actions -->
-                <div class="flex items-center space-x-3 text-xs">
-                    <div class="hidden md:flex items-center space-x-2 bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-lg text-slate-300">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span>Motor: <strong>Gemini 3 Flash</strong></span>
+                <!-- Global Actions -->
+                <div class="flex items-center gap-1.5 sm:gap-2.5 text-xs flex-shrink-0">
+                    <div id="activeEngineBadge" class="hidden xl:flex items-center space-x-2 bg-slate-800/90 border border-sky-800/60 px-3 py-1.5 rounded-lg text-sky-200">
+                        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                        <span>Motor: <strong id="activeEngineLabel" class="text-white">Multi-IA Listo</strong></span>
                     </div>
-                    <button onclick="toggleModal('settingsModal')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white px-3 py-1.5 rounded-lg transition border border-slate-700 flex items-center gap-1.5">
+
+                    <button onclick="toggleModal('helpModal')" class="bg-sky-600/20 hover:bg-sky-600/30 text-sky-200 hover:text-white px-2.5 sm:px-3 py-1.5 rounded-lg transition border border-sky-500/30 flex items-center gap-1.5" title="Ayuda y Descarga">
+                        <i class="fa-solid fa-circle-question"></i>
+                        <span class="hidden md:inline">Ayuda y Descarga</span>
+                    </button>
+
+                    <button onclick="toggleModal('settingsModal')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white px-2.5 sm:px-3 py-1.5 rounded-lg transition border border-slate-700 flex items-center gap-1.5" title="Configuración y Consumo">
                         <i class="fa-solid fa-gear"></i>
-                        <span class="hidden sm:inline">Configuración</span>
+                        <span class="hidden md:inline">Configuración</span>
                     </button>
                 </div>
             </div>
@@ -105,157 +112,199 @@
     </header>
 
     <!-- Main App Container -->
-    <div class="flex-1 flex flex-col md:flex-row overflow-hidden max-w-7xl w-full mx-auto p-2 sm:p-4 gap-4 relative">
+    <div class="flex-1 flex flex-col md:flex-row md:overflow-hidden max-w-7xl w-full mx-auto p-2.5 sm:p-4 gap-3 sm:gap-4 relative">
 
-        <!-- Sidebar Navigation Tabs -->
-        <nav class="flex md:flex-col bg-white border border-slate-200 rounded-2xl p-1.5 shadow-sm md:w-64 flex-shrink-0 gap-1 overflow-x-auto custom-scrollbar">
+        <!-- Mobile Navigation Selector (Evita barra deslizante cortada en celular) -->
+        <div class="md:hidden bg-white border border-sky-100 rounded-2xl p-2.5 shadow-sm space-y-2">
+            <label for="mobileTabSelect" class="block text-[11px] font-bold uppercase tracking-wider text-sky-800">
+                <i class="fa-solid fa-layer-group text-sky-600 mr-1"></i> Módulo activo
+            </label>
+            <select id="mobileTabSelect" onchange="switchTab(this.value)" class="w-full bg-sky-50/70 border border-sky-200 text-slate-800 font-semibold text-sm rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-sky-500">
+                <option value="medsTab">Optimizador de Prescripciones</option>
+                <option value="paraclinicalsTab">EKG y Paraclínicos</option>
+                <option value="cie10Tab">Buscador CIE-10</option>
+                <option value="interactionsTab">Seguridad & Dosis</option>
+                <option value="semiologyTab">Maniobras Semiológicas</option>
+            </select>
+            <div class="grid grid-cols-2 gap-2 pt-0.5">
+                <button type="button" onclick="triggerAppInstall()" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold py-2 px-2.5 rounded-xl transition flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-download"></i> Instalar App
+                </button>
+                <button type="button" onclick="toggleModal('helpModal')" class="bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-semibold py-2 px-2.5 rounded-xl transition flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-mobile-screen-button"></i> Guía Celular/PC
+                </button>
+            </div>
+        </div>
+
+        <!-- Desktop Sidebar Navigation Tabs -->
+        <nav class="hidden md:flex md:flex-col bg-white border border-slate-200 rounded-2xl p-1.5 shadow-sm md:w-64 flex-shrink-0 gap-1 overflow-y-auto custom-scrollbar">
             <button onclick="switchTab('medsTab')" id="btn-medsTab" class="tab-btn active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition text-left text-sky-700 bg-sky-50 border border-sky-100 shadow-sm">
                 <i class="fa-solid fa-pills text-lg w-5 text-center text-sky-600"></i>
-                <span class="whitespace-nowrap">Optimizador de Prescripciones</span>
+                <span>Optimizador de Prescripciones</span>
             </button>
 
             <button onclick="switchTab('paraclinicalsTab')" id="btn-paraclinicalsTab" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition text-left text-slate-600 hover:bg-slate-50 hover:text-slate-900">
-                <i class="fa-solid fa-heart-pulse text-lg w-5 text-center text-emerald-500"></i>
-                <span class="whitespace-nowrap">EKG y Paraclínicos</span>
+                <i class="fa-solid fa-heart-pulse text-lg w-5 text-center text-sky-500"></i>
+                <span>EKG y Paraclínicos</span>
             </button>
 
             <button onclick="switchTab('cie10Tab')" id="btn-cie10Tab" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition text-left text-slate-600 hover:bg-slate-50 hover:text-slate-900">
                 <i class="fa-solid fa-magnifying-glass-chart text-lg w-5 text-center text-indigo-500"></i>
-                <span class="whitespace-nowrap">Buscador CIE-10</span>
+                <span>Buscador CIE-10</span>
             </button>
 
             <button onclick="switchTab('interactionsTab')" id="btn-interactionsTab" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition text-left text-slate-600 hover:bg-slate-50 hover:text-slate-900">
-                <i class="fa-solid fa-shield-halved text-lg w-5 text-center text-amber-500"></i>
-                <span class="whitespace-nowrap">Seguridad & Dosis</span>
+                <i class="fa-solid fa-shield-halved text-lg w-5 text-center text-blue-600"></i>
+                <span>Seguridad & Dosis</span>
             </button>
 
             <button onclick="switchTab('semiologyTab')" id="btn-semiologyTab" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition text-left text-slate-600 hover:bg-slate-50 hover:text-slate-900">
-                <i class="fa-solid fa-user-doctor text-lg w-5 text-center text-rose-500"></i>
-                <span class="whitespace-nowrap">Maniobras Semiológicas</span>
+                <i class="fa-solid fa-user-doctor text-lg w-5 text-center text-cyan-600"></i>
+                <span>Maniobras Semiológicas</span>
             </button>
+
+            <!-- Quick Install / Help Card inside Sidebar on Desktop -->
+            <div class="mt-auto pt-3 border-t border-slate-100 space-y-2">
+                <button type="button" onclick="triggerAppInstall()" class="w-full bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white text-xs font-semibold py-2.5 px-3 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Instalar / Descargar App</span>
+                </button>
+                <button type="button" onclick="toggleModal('helpModal')" class="w-full bg-sky-50/70 hover:bg-sky-100/70 text-sky-900 text-xs font-medium py-2 px-3 rounded-xl border border-sky-200/80 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-mobile-screen-button text-sky-600"></i>
+                    <span>¿Cómo tener la App?</span>
+                </button>
+            </div>
         </nav>
 
         <!-- Main Content Area -->
-        <main class="flex-1 bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col overflow-hidden relative">
+        <main class="flex-1 bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col md:overflow-hidden relative">
 
             <!-- ========================================== -->
             <!-- TAB 1: OPTIMIZADOR DE PRESCRIPCIONES -->
             <!-- ========================================== -->
-            <div id="medsTab" class="tab-content flex-1 flex flex-col p-4 sm:p-6 overflow-y-auto custom-scrollbar space-y-5">
-                <!-- Header Title -->
+            <div id="medsTab" class="tab-content flex-1 flex flex-col p-3.5 sm:p-6 md:overflow-y-auto custom-scrollbar space-y-4 sm:space-y-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <div>
-                        <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2">
                             <i class="fa-solid fa-wand-magic-sparkles text-sky-600"></i> Optimizador de Prescripciones
                         </h2>
-                        <p class="text-xs text-slate-500">EXTRAE FÁRMACOS DE UNA O MÚLTIPLES CAPTURAS, ELIMINA DUPLICADOS Y GENERA EL TEXTO EN MAYÚSCULAS PARA LA HC.</p>
+                        <p class="text-xs text-slate-500">Extrae fármacos de capturas o texto, depura duplicados y ajusta mayúsculas o minúsculas.</p>
+                    </div>
+                    <div class="text-[11px] bg-sky-50 text-sky-800 border border-sky-200/80 px-2.5 py-1 rounded-lg font-medium self-start sm:self-auto">
+                        <i class="fa-solid fa-image text-sky-600 mr-1"></i> Imágenes consumen más cuota que texto
                     </div>
                 </div>
 
-                <!-- Input Section: Drag Drop / Screenshot primary -->
+                <!-- Input Section -->
                 <div class="space-y-3">
-                    <div id="imageDropzone" class="border-2 border-dashed border-sky-200 hover:border-sky-400 rounded-2xl p-5 flex flex-col items-center justify-center bg-sky-50/30 hover:bg-sky-50/80 transition cursor-pointer relative min-h-[140px] text-center group">
+                    <div id="imageDropzone" class="border-2 border-dashed border-sky-200 hover:border-sky-400 rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center bg-sky-50/30 hover:bg-sky-50/80 transition cursor-pointer relative min-h-[130px] text-center group">
                         <input type="file" id="medImageInput" accept="image/*" multiple class="absolute inset-0 opacity-0 cursor-pointer" onchange="handleImageSelect(event)">
-                        
+
                         <div id="dropzonePrompt" class="space-y-2">
-                            <div class="w-12 h-12 rounded-2xl bg-white text-sky-600 flex items-center justify-center mx-auto shadow-sm group-hover:scale-105 transition border border-sky-100">
-                                <i class="fa-solid fa-images text-2xl"></i>
+                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white text-sky-600 flex items-center justify-center mx-auto shadow-sm group-hover:scale-105 transition border border-sky-100">
+                                <i class="fa-solid fa-images text-xl sm:text-2xl"></i>
                             </div>
                             <div>
-                                <p class="text-sm font-semibold text-slate-800">HAZ CLIC AQUÍ O ARRASTRA CAPTURAS DE LA RECETA</p>
-                                <p class="text-xs text-slate-500 mt-1">PUEDES SELECCIONAR MÚLTIPLES ARCHIVOS O PEGAR CON <kbd class="px-2 py-0.5 bg-slate-200 text-slate-800 rounded font-mono text-[11px] font-bold">CTRL + V</kbd></p>
+                                <p class="text-xs sm:text-sm font-semibold text-slate-800">Haz clic aquí o arrastra capturas de la receta</p>
+                                <p class="text-[11px] sm:text-xs text-slate-500 mt-1">Puedes adjuntar varias imágenes o pegar con <kbd class="px-1.5 py-0.5 bg-slate-200 text-slate-800 rounded font-mono text-[10px] font-bold">CTRL + V</kbd></p>
                             </div>
                         </div>
 
-                        <!-- Image Preview Container (Multi-image grid) -->
                         <div id="imagePreviewContainer" class="hidden relative w-full flex flex-col items-center justify-center space-y-3 z-10">
                             <div id="imagePreviewGrid" class="flex flex-wrap gap-3 justify-center items-center w-full"></div>
-                            <div class="flex items-center gap-3">
-                                <button type="button" onclick="clearAllImages(event)" class="text-xs text-rose-600 hover:text-rose-800 font-semibold flex items-center gap-1 bg-white px-3 py-1.5 rounded-lg shadow border border-slate-200">
-                                    <i class="fa-solid fa-trash"></i> ELIMINAR TODAS
+                            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                                <button type="button" onclick="clearAllImages(event)" class="text-xs text-sky-700 hover:text-sky-900 font-semibold flex items-center gap-1 bg-white px-3 py-1.5 rounded-lg shadow border border-sky-200">
+                                    <i class="fa-solid fa-trash"></i> Eliminar todas
                                 </button>
-                                <span class="text-xs text-slate-600 font-semibold bg-sky-100 border border-sky-200 px-2.5 py-1 rounded-lg" id="imageCountBadge">0 CAPTURAS</span>
+                                <span class="text-xs text-sky-900 font-semibold bg-sky-100 border border-sky-200 px-2.5 py-1 rounded-lg" id="imageCountBadge">0 capturas</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Collapsible Text Input Alternative -->
                     <div>
-                        <button type="button" onclick="toggleTextInput()" class="text-xs text-slate-500 hover:text-sky-600 font-medium flex items-center gap-1.5 transition">
+                        <button type="button" onclick="toggleTextInput()" class="text-xs text-slate-600 hover:text-sky-700 font-medium flex items-center gap-1.5 transition">
                             <i id="textInputIcon" class="fa-solid fa-chevron-right text-[10px]"></i>
-                            <span>¿PREFIERES ESCRIBIR O PEGAR TEXTO SIN IMAGEN?</span>
+                            <span>¿Prefieres escribir o pegar el texto de la fórmula sin imagen? (Menor consumo)</span>
                         </button>
                         <div id="textInputContainer" class="hidden mt-2">
-                            <textarea id="rawMedsText" rows="3" class="w-full text-xs font-mono p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 outline-none resize-none bg-slate-50" placeholder="EJEMPLO: LOSARTAN 50MG CADA 12 HORAS..."></textarea>
+                            <textarea id="rawMedsText" rows="3" class="w-full text-xs font-mono p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 outline-none resize-none bg-slate-50" placeholder="Ejemplo: Losartan 50 mg cada 12 horas, Atorvastatina 20 mg en la noche..."></textarea>
                         </div>
                     </div>
                 </div>
 
                 <!-- Process Button -->
-                <div class="flex justify-center pt-1">
-                    <button id="processMedsBtn" onclick="processMedications()" class="bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white font-semibold px-8 py-3 rounded-xl shadow-lg shadow-sky-600/25 hover:shadow-sky-600/40 transition flex items-center gap-2.5 text-sm uppercase">
-                        <i class="fa-solid fa-bolt text-amber-300"></i> Extraer y Analizar Prescripción
+                <div class="flex flex-col items-center gap-2 pt-1">
+                    <button type="button" id="processMedsBtn" onclick="requestProcessMedications()" class="bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white font-semibold px-6 sm:px-8 py-3 rounded-xl shadow-lg shadow-sky-600/25 hover:shadow-sky-600/40 transition flex items-center gap-2.5 text-xs sm:text-sm uppercase tracking-wide">
+                        <i class="fa-solid fa-bolt text-sky-200"></i> Extraer y Analizar Prescripción
                     </button>
                 </div>
 
-                <!-- Quick Format Tuning Options -->
-                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-                            <i class="fa-solid fa-sliders text-sky-600"></i> AJUSTES DE FORMATO DE SALIDA
+                <!-- Quick Format & Case Tuning Options -->
+                <div class="bg-sky-50/40 border border-sky-200/70 rounded-xl p-3 sm:p-3.5 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-900 flex items-center gap-1.5">
+                            <i class="fa-solid fa-sliders text-sky-600"></i> Ajustes rápidos y formato de texto
                         </span>
+
+                        <!-- Alternador Mayúsculas / Minúsculas -->
+                        <div class="inline-flex rounded-lg bg-white p-0.5 border border-sky-200 text-[11px] font-semibold">
+                            <button type="button" id="btn-case-upper" onclick="setTextCase('upper')" class="px-2.5 py-1 rounded-md bg-sky-600 text-white transition">
+                                MAYÚSCULAS
+                            </button>
+                            <button type="button" id="btn-case-lower" onclick="setTextCase('lower')" class="px-2.5 py-1 rounded-md text-slate-700 hover:bg-sky-50 transition">
+                                minúsculas
+                            </button>
+                        </div>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2 text-xs">
                         <button type="button" onclick="setPreset('standard')" id="btn-preset-standard" class="preset-chip px-3 py-1.5 rounded-lg border bg-sky-600 text-white border-sky-600 font-medium transition">
-                            ESTÁNDAR COMPLETO (V.O. + 1 TAB.)
+                            Estándar (V.O. + Tab.)
                         </button>
-                        <button type="button" onclick="setPreset('compact')" id="btn-preset-compact" class="preset-chip px-3 py-1.5 rounded-lg border bg-white text-slate-700 border-slate-300 font-medium hover:bg-slate-100 transition">
-                            COMPACTO
+                        <button type="button" onclick="setPreset('compact')" id="btn-preset-compact" class="preset-chip px-3 py-1.5 rounded-lg border bg-white text-slate-700 border-sky-200 font-medium hover:bg-sky-50 transition">
+                            Compacto
                         </button>
 
-                        <div class="h-4 w-px bg-slate-300 mx-1 hidden sm:block"></div>
-
-                        <label class="inline-flex items-center gap-1.5 bg-white border border-slate-200 px-2.5 py-1.5 rounded-lg cursor-pointer hover:bg-slate-100 transition">
+                        <label class="inline-flex items-center gap-1.5 bg-white border border-sky-200/80 px-2.5 py-1.5 rounded-lg cursor-pointer hover:bg-sky-50 transition">
                             <input type="checkbox" id="cfgIncludeMeals" checked onchange="reformatOutput()" class="rounded text-sky-600 focus:ring-sky-500">
-                            <span class="text-slate-700 font-medium">INCLUIR MOMENTOS (ALMUERZO / NOCHE)</span>
+                            <span class="text-slate-700 font-medium">Incluir momentos</span>
                         </label>
 
-                        <label class="inline-flex items-center gap-1.5 bg-white border border-slate-200 px-2.5 py-1.5 rounded-lg cursor-pointer hover:bg-slate-100 transition">
+                        <label class="inline-flex items-center gap-1.5 bg-white border border-sky-200/80 px-2.5 py-1.5 rounded-lg cursor-pointer hover:bg-sky-50 transition">
                             <input type="checkbox" id="cfgDeduplicate" checked onchange="reformatOutput()" class="rounded text-sky-600 focus:ring-sky-500">
-                            <span class="text-slate-700 font-medium">AUTO-DEPURAR DUPLICADOS</span>
+                            <span class="text-slate-700 font-medium">Depurar duplicados</span>
                         </label>
                     </div>
                 </div>
 
                 <!-- RESULT OUTPUT CONTAINER -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 flex-1">
-                    <div class="flex flex-col border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-3">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 flex-1 min-h-[240px]">
+                    <div class="flex flex-col border border-slate-200 rounded-xl p-4 bg-slate-50/60 space-y-3">
                         <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-                            <span class="text-xs font-bold uppercase tracking-wider text-sky-800 flex items-center gap-2">
-                                <i class="fa-solid fa-list-check text-sky-600"></i> VISUALIZACIÓN RÁPIDA
+                            <span class="text-xs font-bold uppercase tracking-wider text-sky-900 flex items-center gap-2">
+                                <i class="fa-solid fa-list-check text-sky-600"></i> Visualización rápida
                             </span>
                         </div>
-                        <div id="visualSummaryBox" class="flex-1 text-xs text-slate-700 leading-relaxed overflow-y-auto custom-scrollbar space-y-2 font-sans uppercase">
-                            <p class="text-slate-400 italic">AQUÍ SE MOSTRARÁ EL DESGLOSE CLARO...</p>
+                        <div id="visualSummaryBox" class="flex-1 text-xs text-slate-700 leading-relaxed overflow-y-auto custom-scrollbar space-y-2 font-sans">
+                            <p class="text-slate-400 italic">Aquí se mostrará el desglose claro de los fármacos...</p>
                         </div>
                     </div>
 
-                    <div class="flex flex-col border border-slate-800 rounded-xl p-4 bg-slate-900 space-y-3 relative">
-                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-2">
-                                <i class="fa-solid fa-file-signature"></i> TEXTO PARA HISTORIA CLÍNICA (MAYÚSCULAS)
+                    <div class="flex flex-col border border-sky-950 rounded-xl p-4 bg-slate-900 space-y-3 relative min-h-[190px]">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2 gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-sky-300 flex items-center gap-2">
+                                <i class="fa-solid fa-file-signature"></i> Texto listo para copiar
                             </span>
-                            <button type="button" onclick="copyFormattedText()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1 rounded-lg shadow transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-copy"></i> <span id="copyBtnText">COPIAR TEXTO</span>
+                            <button type="button" onclick="copyFormattedText()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold px-3 py-1 rounded-lg shadow transition flex items-center gap-1.5 flex-shrink-0">
+                                <i class="fa-solid fa-copy"></i> <span id="copyBtnText">Copiar texto</span>
                             </button>
                         </div>
 
-                        <textarea id="formattedResult" readonly class="w-full flex-1 p-2 font-mono text-xs bg-slate-900 text-emerald-300 outline-none resize-none leading-relaxed custom-scrollbar border-0 uppercase" placeholder="EL TEXTO EN MAYÚSCULAS APARECERÁ AQUÍ..."></textarea>
+                        <textarea id="formattedResult" readonly class="w-full flex-1 p-2 font-mono text-xs bg-slate-900 text-sky-200 outline-none resize-none leading-relaxed custom-scrollbar border-0" placeholder="El texto formateado aparecerá aquí..."></textarea>
 
                         <div id="medsLoader" class="hidden absolute inset-0 bg-slate-900/90 backdrop-blur-sm rounded-xl flex flex-col items-center justify-center text-white space-y-3 z-10">
                             <div class="w-8 h-8 border-4 border-sky-400 border-t-transparent rounded-full animate-spin"></div>
-                            <p class="text-xs font-medium text-sky-200">ANALIZANDO CAPTURA CON IA...</p>
+                            <p class="text-xs font-medium text-sky-200" id="medsLoaderText">Analizando prescripción con IA...</p>
                         </div>
                     </div>
                 </div>
@@ -264,32 +313,38 @@
             <!-- ========================================== -->
             <!-- TAB 2: EKG Y PARACLÍNICOS -->
             <!-- ========================================== -->
-            <div id="paraclinicalsTab" class="tab-content hidden flex-1 flex flex-col p-4 sm:p-6 overflow-y-auto custom-scrollbar space-y-6">
-                <div class="border-b border-slate-100 pb-4">
-                    <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
-                        <i class="fa-solid fa-heart-pulse text-emerald-600"></i> SÍNTESIS DE EKG Y PARACLÍNICOS
-                    </h2>
-                    <p class="text-xs text-slate-500">CONVIERTE REPORTES EN SÍNTESIS CLÍNICAS BREVES EN MAYÚSCULAS.</p>
+            <div id="paraclinicalsTab" class="tab-content hidden flex-1 flex flex-col p-3.5 sm:p-6 md:overflow-y-auto custom-scrollbar space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-heart-pulse text-sky-600"></i> Síntesis de EKG y Paraclínicos
+                        </h2>
+                        <p class="text-xs text-slate-500">Convierte reportes de laboratorio o EKG en resúmenes breves.</p>
+                    </div>
+                    <div class="inline-flex rounded-lg bg-sky-50 p-0.5 border border-sky-200 text-[11px] font-semibold">
+                        <button type="button" onclick="setTextCase('upper')" class="case-sync-upper px-2.5 py-1 rounded-md bg-sky-600 text-white transition">MAYÚSCULAS</button>
+                        <button type="button" onclick="setTextCase('lower')" class="case-sync-lower px-2.5 py-1 rounded-md text-slate-700 hover:bg-sky-100 transition">minúsculas</button>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <div class="space-y-3">
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">PEGA EL REPORTE DE EKG O LABORATORIO</label>
-                        <textarea id="paraclinicalInput" rows="8" class="w-full text-xs font-mono p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none resize-none bg-slate-50/30 uppercase" placeholder="EJEMPLO EKG: RITMO SINUSAL, FC 75 LPM..."></textarea>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600">Reporte de EKG o laboratorio</label>
+                        <textarea id="paraclinicalInput" rows="8" class="w-full text-xs font-mono p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 outline-none resize-none bg-slate-50/40" placeholder="Ejemplo EKG: Ritmo sinusal, FC 75 lpm, eje normal..."></textarea>
 
-                        <button onclick="analyzeParaclinical()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm uppercase">
-                            <i class="fa-solid fa-microscope"></i> Sintetizar Paraclínico
+                        <button type="button" onclick="analyzeParaclinical()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold py-2.5 rounded-xl shadow transition flex items-center justify-center gap-2 text-xs sm:text-sm uppercase">
+                            <i class="fa-solid fa-microscope"></i> Sintetizar paraclínico
                         </button>
                     </div>
 
-                    <div class="space-y-3 flex flex-col">
+                    <div class="space-y-3 flex flex-col min-h-[180px]">
                         <div class="flex items-center justify-between">
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700">RESUMEN PARA HC</label>
-                            <button onclick="copyToClipboard('paraclinicalResult')" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg transition flex items-center gap-1">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700">Resumen generado</label>
+                            <button type="button" onclick="copyToClipboard('paraclinicalResult')" class="text-xs bg-slate-800 hover:bg-slate-700 text-sky-200 px-3 py-1.5 rounded-lg transition flex items-center gap-1">
                                 <i class="fa-solid fa-copy"></i> Copiar
                             </button>
                         </div>
-                        <textarea id="paraclinicalResult" readonly class="w-full flex-1 p-3 font-mono text-xs bg-slate-900 text-sky-300 rounded-xl border border-slate-800 outline-none resize-none leading-relaxed uppercase" placeholder="EL ANÁLISIS APARECERÁ AQUÍ..."></textarea>
+                        <textarea id="paraclinicalResult" readonly class="w-full flex-1 p-3 font-mono text-xs bg-slate-900 text-sky-200 rounded-xl border border-sky-950 outline-none resize-none leading-relaxed" placeholder="El análisis aparecerá aquí..."></textarea>
                     </div>
                 </div>
             </div>
@@ -297,29 +352,35 @@
             <!-- ========================================== -->
             <!-- TAB 3: BUSCADOR CIE-10 -->
             <!-- ========================================== -->
-            <div id="cie10Tab" class="tab-content hidden flex-1 flex flex-col p-4 sm:p-6 overflow-y-auto custom-scrollbar space-y-6">
-                <div class="border-b border-slate-100 pb-4">
-                    <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
-                        <i class="fa-solid fa-magnifying-glass-chart text-indigo-600"></i> BUSCADOR CIE-10
-                    </h2>
-                    <p class="text-xs text-slate-500">ENCUENTRA CÓDIGOS ESTÁNDAR AL INSTANTE.</p>
+            <div id="cie10Tab" class="tab-content hidden flex-1 flex flex-col p-3.5 sm:p-6 md:overflow-y-auto custom-scrollbar space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass-chart text-indigo-600"></i> Buscador CIE-10
+                        </h2>
+                        <p class="text-xs text-slate-500">Consulta códigos diagnósticos rápidos y cópialos con un clic.</p>
+                    </div>
+                    <div class="inline-flex rounded-lg bg-sky-50 p-0.5 border border-sky-200 text-[11px] font-semibold">
+                        <button type="button" onclick="setTextCase('upper')" class="case-sync-upper px-2.5 py-1 rounded-md bg-sky-600 text-white transition">MAYÚSCULAS</button>
+                        <button type="button" onclick="setTextCase('lower')" class="case-sync-lower px-2.5 py-1 rounded-md text-slate-700 hover:bg-sky-100 transition">minúsculas</button>
+                    </div>
                 </div>
 
-                <div class="flex gap-2">
-                    <input type="text" id="cieSearchInput" onkeyup="if(event.key === 'Enter') searchCIE10()" class="flex-1 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none uppercase" placeholder="ESCRIBE EL DIAGNÓSTICO (EJ. HIPERTENSIÓN)...">
-                    <button onclick="searchCIE10()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 py-2.5 rounded-xl transition text-sm flex items-center gap-2 uppercase">
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="cieSearchInput" onkeyup="if(event.key === 'Enter') searchCIE10()" class="flex-1 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Escribe el diagnóstico (ej. hipertensión)...">
+                    <button type="button" onclick="searchCIE10()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 py-2.5 rounded-xl transition text-sm flex items-center justify-center gap-2">
                         <i class="fa-solid fa-magnifying-glass"></i> Buscar
                     </button>
                 </div>
 
-                <div id="cieResultsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
-                    <div class="p-3 border border-slate-200 rounded-xl bg-slate-50 hover:bg-indigo-50/50 hover:border-indigo-200 transition cursor-pointer" onclick="copyCIE('I10X', 'HIPERTENSION ESENCIAL (PRIMARIA)')">
-                        <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-bold font-mono px-2 py-0.5 rounded mr-2">I10X</span>
-                        <span class="text-xs font-semibold text-slate-800 uppercase">HIPERTENSIÓN ESENCIAL (PRIMARIA)</span>
+                <div id="cieResultsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                    <div class="p-3 border border-slate-200 rounded-xl bg-slate-50 hover:bg-sky-50/60 hover:border-sky-200 transition cursor-pointer" onclick="copyCIE('I10X', 'Hipertensión esencial (primaria)')">
+                        <span class="inline-block bg-sky-100 text-sky-900 text-xs font-bold font-mono px-2 py-0.5 rounded mr-2">I10X</span>
+                        <span class="text-xs font-semibold text-slate-800 cie-sample-text">HIPERTENSIÓN ESENCIAL (PRIMARIA)</span>
                     </div>
-                    <div class="p-3 border border-slate-200 rounded-xl bg-slate-50 hover:bg-indigo-50/50 hover:border-indigo-200 transition cursor-pointer" onclick="copyCIE('E119', 'DIABETES MELLITUS TIPO 2 SIN COMPLICACIONES')">
-                        <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-bold font-mono px-2 py-0.5 rounded mr-2">E119</span>
-                        <span class="text-xs font-semibold text-slate-800 uppercase">DIABETES MELLITUS TIPO 2 SIN COMPLICACIONES</span>
+                    <div class="p-3 border border-slate-200 rounded-xl bg-slate-50 hover:bg-sky-50/60 hover:border-sky-200 transition cursor-pointer" onclick="copyCIE('E119', 'Diabetes mellitus tipo 2 sin complicaciones')">
+                        <span class="inline-block bg-sky-100 text-sky-900 text-xs font-bold font-mono px-2 py-0.5 rounded mr-2">E119</span>
+                        <span class="text-xs font-semibold text-slate-800 cie-sample-text">DIABETES MELLITUS TIPO 2 SIN COMPLICACIONES</span>
                     </div>
                 </div>
             </div>
@@ -327,43 +388,53 @@
             <!-- ========================================== -->
             <!-- TAB 4: SEGURIDAD Y DOSIFICACIÓN -->
             <!-- ========================================== -->
-            <div id="interactionsTab" class="tab-content hidden flex-1 flex flex-col p-4 sm:p-6 overflow-y-auto custom-scrollbar space-y-6">
-                <div class="border-b border-slate-100 pb-4">
-                    <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
-                        <i class="fa-solid fa-shield-halved text-amber-500"></i> VERIFICADOR DE INTERACCIONES Y DOSIS
-                    </h2>
-                    <p class="text-xs text-slate-500">ANALIZA COMBINACIONES FARMACOLÓGICAS Y RIESGOS.</p>
+            <div id="interactionsTab" class="tab-content hidden flex-1 flex flex-col p-3.5 sm:p-6 md:overflow-y-auto custom-scrollbar space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-sky-600"></i> Verificador de Interacciones y Dosis
+                        </h2>
+                        <p class="text-xs text-slate-500">Revisa combinaciones farmacológicas y precauciones generales.</p>
+                    </div>
+                    <div class="inline-flex rounded-lg bg-sky-50 p-0.5 border border-sky-200 text-[11px] font-semibold">
+                        <button type="button" onclick="setTextCase('upper')" class="case-sync-upper px-2.5 py-1 rounded-md bg-sky-600 text-white transition">MAYÚSCULAS</button>
+                        <button type="button" onclick="setTextCase('lower')" class="case-sync-lower px-2.5 py-1 rounded-md text-slate-700 hover:bg-sky-100 transition">minúsculas</button>
+                    </div>
                 </div>
 
                 <div class="space-y-3">
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">PEGA LA LISTA DE FÁRMACOS ACTUALES</label>
-                    <textarea id="interactionMedsInput" rows="4" class="w-full text-xs font-mono p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none resize-none bg-slate-50/30 uppercase" placeholder="EJEMPLO: LOSARTÁN 50MG, ENALAPRIL 20MG..."></textarea>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600">Lista de fármacos actuales</label>
+                    <textarea id="interactionMedsInput" rows="4" class="w-full text-xs font-mono p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 outline-none resize-none bg-slate-50/40" placeholder="Ejemplo: Losartán 50 mg, Enalapril 20 mg, Espironolactona 25 mg..."></textarea>
 
-                    <button onclick="checkInteractions()" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-5 py-2.5 rounded-xl shadow transition text-sm flex items-center gap-2 uppercase">
-                        <i class="fa-solid fa-triangle-exclamation"></i> Evaluar Seguridad
+                    <button type="button" onclick="checkInteractions()" class="bg-sky-600 hover:bg-sky-700 text-white font-semibold px-5 py-2.5 rounded-xl shadow transition text-xs sm:text-sm flex items-center gap-2 uppercase">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Evaluar seguridad
                     </button>
                 </div>
 
-                <div id="interactionResults" class="p-4 rounded-xl border border-slate-200 bg-slate-50 text-xs leading-relaxed space-y-2 uppercase">
-                    <p class="text-slate-400 italic">LOS HALLAZGOS APARECERÁN AQUÍ...</p>
+                <div id="interactionResults" class="p-4 rounded-xl border border-sky-100 bg-sky-50/40 text-xs leading-relaxed space-y-2">
+                    <p class="text-slate-400 italic">Los hallazgos aparecerán aquí...</p>
                 </div>
             </div>
 
             <!-- ========================================== -->
             <!-- TAB 5: MANIOBRAS SEMIOLÓGICAS -->
             <!-- ========================================== -->
-            <div id="semiologyTab" class="tab-content hidden flex-1 flex flex-col p-4 sm:p-6 overflow-y-auto custom-scrollbar space-y-5">
-                <div class="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div id="semiologyTab" class="tab-content hidden flex-1 flex flex-col p-3.5 sm:p-6 md:overflow-y-auto custom-scrollbar space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <div>
-                        <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
-                            <i class="fa-solid fa-user-doctor text-rose-600"></i> MANIOBRAS SEMIOLÓGICAS
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-user-doctor text-sky-600"></i> Maniobras Semiológicas
                         </h2>
-                        <p class="text-xs text-slate-500">GUÍA PRÁCTICA DE EXPLORACIÓN FÍSICA EN MAYÚSCULAS.</p>
+                        <p class="text-xs text-slate-500">Consulta rápida de exploración física y fragmentos redactados.</p>
+                    </div>
+                    <div class="inline-flex rounded-lg bg-sky-50 p-0.5 border border-sky-200 text-[11px] font-semibold">
+                        <button type="button" onclick="setTextCase('upper')" class="case-sync-upper px-2.5 py-1 rounded-md bg-sky-600 text-white transition">MAYÚSCULAS</button>
+                        <button type="button" onclick="setTextCase('lower')" class="case-sync-lower px-2.5 py-1 rounded-md text-slate-700 hover:bg-sky-100 transition">minúsculas</button>
                     </div>
                 </div>
 
-                <div class="flex gap-2">
-                    <input type="text" id="semiologySearch" onkeyup="filterManeuvers()" class="flex-1 border border-slate-300 rounded-xl px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-rose-500 uppercase" placeholder="BUSCAR MANIOBRA (EJ. LASÈGUE, MURPHY)...">
+                <div>
+                    <input type="text" id="semiologySearch" onkeyup="filterManeuvers()" class="w-full border border-slate-300 rounded-xl px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-sky-500" placeholder="Buscar maniobra (ej. Lasègue, Murphy, Giordano)...">
                 </div>
 
                 <div id="maneuversGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4 flex-1"></div>
@@ -372,41 +443,169 @@
         </main>
     </div>
 
-    <!-- Bottom Footer with Sol Digital Solutions by EPamar & Badge -->
-    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 px-4 py-2 text-xs flex-shrink-0">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
-            <span class="text-[11px]">MedAssist AI Pro • Todos los derechos reservados</span>
-            <div class="flex items-center gap-2">
-                <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-amber-500 to-amber-300 flex items-center justify-center text-slate-900 font-bold text-[10px] shadow border border-amber-200">
-                    <i class="fa-solid fa-sun"></i>
-                </div>
-                <span class="font-semibold text-slate-300">Sol Digital Solutions <span class="text-amber-400 font-normal">by EPamar</span></span>
-            </div>
+    <!-- Bottom Footer in Blue Palette matching Image 2 layout -->
+    <footer class="bg-slate-950 text-sky-200/80 border-t border-sky-900/50 px-4 py-3 text-center flex-shrink-0">
+        <div class="max-w-7xl mx-auto flex flex-col items-center justify-center gap-1">
+            <p class="text-sm font-semibold tracking-wide text-sky-300">
+                Sol Digital Solutions <span class="font-normal text-sky-100/80">by</span> <span class="font-brand italic font-bold text-white text-base">EPamar</span>
+            </p>
+            <p class="text-[11px] text-sky-300/65">
+                © 2025 - 2026 · Todos los derechos reservados
+            </p>
         </div>
     </footer>
 
-    <!-- Settings Modal -->
-    <div id="settingsModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="font-bold text-slate-800 flex items-center gap-2 uppercase">
-                    <i class="fa-solid fa-sliders text-sky-600"></i> Configuración
-                </h3>
-                <button onclick="toggleModal('settingsModal')" class="text-slate-400 hover:text-slate-600">
+    <!-- ========================================== -->
+    <!-- MODAL AYUDA INICIAL & DESCARGA (IMAGEN 3) -->
+    <!-- ========================================== -->
+    <div id="helpModal" class="hidden fixed inset-0 bg-slate-950/65 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-sky-100 space-y-4 max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <div class="flex items-center justify-between border-b border-sky-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </span>
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base">¿Cómo tener la App en tu celular o PC?</h3>
+                </div>
+                <button type="button" onclick="toggleModal('helpModal')" class="text-slate-400 hover:text-slate-700">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
 
-            <div class="space-y-3 text-xs uppercase">
-                <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Clave de API Gemini (Opcional):</label>
-                    <input type="password" id="apiKeyInput" class="w-full border border-slate-300 rounded-lg p-2 font-mono outline-none focus:ring-2 focus:ring-sky-500" placeholder="DEJAR EN BLANCO PARA USAR LA POR DEFECTO">
+            <!-- Detected Device Banner -->
+            <div class="bg-sky-50/80 border border-sky-200 rounded-xl px-4 py-2.5 flex items-center justify-between text-xs">
+                <span class="text-sky-900"><i class="fa-solid fa-display text-sky-600 mr-1.5"></i> Tu dispositivo detectado:</span>
+                <strong id="detectedDeviceLabel" class="text-sky-950 font-bold">Computador / Laptop</strong>
+            </div>
+
+            <!-- Device Selector Pills -->
+            <div class="grid grid-cols-3 gap-2 bg-sky-50/70 p-1.5 rounded-xl border border-sky-100 text-xs font-semibold">
+                <button type="button" id="devBtn-iphone" onclick="selectDeviceGuide('iphone')" class="dev-pill py-2 px-2 rounded-lg text-sky-900 hover:bg-white transition flex items-center justify-center gap-1.5">
+                    <i class="fa-brands fa-apple"></i> <span>iPhone</span>
+                </button>
+                <button type="button" id="devBtn-android" onclick="selectDeviceGuide('android')" class="dev-pill py-2 px-2 rounded-lg text-sky-900 hover:bg-white transition flex items-center justify-center gap-1.5">
+                    <i class="fa-brands fa-android text-sky-600"></i> <span>Android</span>
+                </button>
+                <button type="button" id="devBtn-pc" onclick="selectDeviceGuide('pc')" class="dev-pill py-2 px-2 rounded-lg bg-sky-600 text-white shadow-sm transition flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-desktop"></i> <span>PC</span>
+                </button>
+            </div>
+
+            <!-- Steps Box -->
+            <div id="deviceStepsCard" class="border border-sky-200 bg-sky-50/30 rounded-xl p-4 space-y-2 text-xs text-slate-700">
+                <div id="deviceStepsTitle" class="font-bold text-sky-950 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-desktop text-sky-600"></i> Pasos para Computador / PC
+                </div>
+                <p id="deviceStepsBody" class="leading-relaxed text-slate-700">
+                    Busca el ícono de <strong>Instalar App</strong> a la derecha en la barra de direcciones de Chrome o Edge y haz clic, o descarga una copia HTML local desde el botón inferior.
+                </p>
+            </div>
+
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl py-2.5 px-3 text-center text-xs text-sky-800 font-medium">
+                App ligera, libre de virus y no ocupa memoria.
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-600 space-y-1">
+                <p class="font-semibold text-slate-800"><i class="fa-solid fa-circle-info text-sky-600 mr-1"></i> Explicaciones de uso por módulo:</p>
+                <p>Reservamos este espacio para agregar paso a paso las instrucciones de cada herramienta a medida que avancemos.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-slate-100">
+                <button type="button" onclick="downloadStandaloneHTML()" class="bg-slate-800 hover:bg-slate-700 text-white font-medium px-4 py-2 rounded-xl text-xs transition flex items-center gap-2">
+                    <i class="fa-solid fa-file-code"></i> Descargar archivo HTML
+                </button>
+                <div class="flex gap-2">
+                    <button type="button" onclick="triggerAppInstall()" class="bg-sky-600 hover:bg-sky-700 text-white font-semibold px-4 py-2 rounded-xl text-xs transition flex items-center gap-2">
+                        <i class="fa-solid fa-download"></i> Instalar App
+                    </button>
+                    <button type="button" onclick="toggleModal('helpModal')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-4 py-2 rounded-xl text-xs transition">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- VERIFICACIÓN DE CONSUMO POR IMAGEN -->
+    <!-- ========================================== -->
+    <div id="verifyImageModal" class="hidden fixed inset-0 bg-slate-950/65 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-sky-100 space-y-4">
+            <div class="flex items-center justify-between border-b border-sky-100 pb-3">
+                <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-shield-check text-sky-600"></i> Verificar análisis de imagen
+                </h3>
+                <button type="button" onclick="cancelImageAnalysis()" class="text-slate-400 hover:text-slate-700">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="space-y-2 text-xs text-slate-700 leading-relaxed">
+                <p>Vas a enviar <strong id="verifyImgCount" class="text-sky-800">0 imagen(es)</strong> para extraer texto y fármacos.</p>
+                <p class="bg-sky-50 border border-sky-200/80 rounded-xl p-3 text-sky-900">
+                    Procesar imágenes consume más tokens o cuota de la clave configurada que enviar solo texto. Verifica que las capturas sean legibles antes de continuar.
+                </p>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="cancelImageAnalysis()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-medium">
+                    Revisar / Cancelar
+                </button>
+                <button type="button" onclick="confirmImageAnalysis()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow">
+                    Continuar y extraer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SETTINGS MODAL (SIN DATOS PERSONALES) -->
+    <!-- ========================================== -->
+    <div id="settingsModal" class="hidden fixed inset-0 bg-slate-950/65 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-sky-100 space-y-4 max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <div class="flex items-center justify-between border-b border-sky-100 pb-3">
+                <h3 class="font-bold text-slate-800 flex items-center gap-2 text-sm">
+                    <i class="fa-solid fa-sliders text-sky-600"></i> Configuración Multi-IA y Uso Local
+                </h3>
+                <button type="button" onclick="toggleModal('settingsModal')" class="text-slate-400 hover:text-slate-700">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="bg-sky-50/70 border border-sky-200/80 rounded-xl p-3 text-xs text-sky-950">
+                Esta aplicación no vincula cuentas personales ni guarda datos en servidores propios: las claves que ingrese cada usuario quedan únicamente en este navegador.
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <div class="p-3 rounded-xl bg-sky-50/50 border border-sky-200 space-y-2">
+                    <label class="block font-bold text-sky-950">1. Clave API Gemini (Principal):</label>
+                    <input type="password" id="apiKeyInput" class="w-full border border-slate-300 bg-white rounded-lg p-2 font-mono outline-none focus:ring-2 focus:ring-sky-500" placeholder="Opcional · ingresa clave si deseas usar Gemini">
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                    <label class="block font-bold text-slate-800">2. Clave API Respaldo (OpenRouter / Compatible):</label>
+                    <input type="password" id="fallbackApiKeyInput" class="w-full border border-slate-300 bg-white rounded-lg p-2 font-mono outline-none focus:ring-2 focus:ring-sky-500" placeholder="Opcional · respaldo si se agota cuota o falla">
+                    <label class="block font-semibold text-slate-700 pt-1">Modelo de Respaldo:</label>
+                    <input type="text" id="fallbackModelInput" value="google/gemini-2.0-flash-exp:free" class="w-full border border-slate-300 bg-white rounded-lg p-2 font-mono outline-none focus:ring-2 focus:ring-sky-500">
+                </div>
+
+                <!-- Contador de uso local -->
+                <div class="p-3 rounded-xl bg-sky-50/40 border border-sky-200/70 flex items-center justify-between gap-2">
+                    <div>
+                        <p class="font-bold text-slate-800">Registro local de uso en este equipo</p>
+                        <p class="text-[11px] text-slate-600">
+                            Consultas: <strong id="statQueriesCount">0</strong> · Imágenes enviadas: <strong id="statImagesCount">0</strong>
+                        </p>
+                    </div>
+                    <button type="button" onclick="resetLocalStats()" class="px-3 py-1.5 rounded-lg bg-white border border-sky-200 text-sky-800 hover:bg-sky-50 font-semibold text-[11px]">
+                        Reiniciar
+                    </button>
                 </div>
             </div>
 
-            <div class="flex justify-end pt-2">
-                <button onclick="toggleModal('settingsModal')" class="bg-sky-600 text-white font-medium px-4 py-2 rounded-xl text-xs hover:bg-sky-700 transition uppercase">
-                    Guardar y Cerrar
+            <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                <button type="button" onclick="saveSettings()" class="bg-sky-600 text-white font-semibold px-5 py-2 rounded-xl text-xs hover:bg-sky-700 transition">
+                    Guardar configuración
                 </button>
             </div>
         </div>
@@ -418,7 +617,9 @@
         // ==========================================
         let currentExtractedMeds = [];
         let currentPresetStyle = 'standard';
+        let currentTextCase = 'upper'; // 'upper' | 'lower'
         let selectedImageFiles = [];
+        let deferredPrompt = null;
 
         const MANEUVERS_DB = [
             {
@@ -444,12 +645,305 @@
             }
         ];
 
+        const DEVICE_GUIDES = {
+            iphone: {
+                title: '<i class="fa-brands fa-apple text-sky-600 text-base"></i> Pasos para iPhone / iPad (Safari)',
+                body: 'Abre la app en <strong>Safari</strong>, toca el botón <strong>Compartir</strong> (cuadro con flecha hacia arriba) y selecciona <strong>"Agregar a inicio"</strong>.'
+            },
+            android: {
+                title: '<i class="fa-brands fa-android text-sky-600 text-lg"></i> Pasos para Android (Chrome)',
+                body: 'Abre la app en <strong>Google Chrome</strong>, toca los <strong>tres puntos (⋮)</strong> arriba a la derecha y elige <strong>"Instalar aplicación"</strong> o <strong>"Agregar a pantalla principal"</strong>.'
+            },
+            pc: {
+                title: '<i class="fa-solid fa-desktop text-sky-600"></i> Pasos para Computador / PC',
+                body: 'Busca el ícono de <strong>Instalar App</strong> a la derecha en la barra de direcciones de Chrome o Edge y haz clic, o descarga una copia HTML local desde el botón inferior.'
+            }
+        };
+
         document.addEventListener('DOMContentLoaded', () => {
+            loadSettings();
+            updateUsageStatsUI();
+            detectInitialDevice();
+            registerPWAFeatures();
+            applyTextCaseUI();
             renderManeuvers(MANEUVERS_DB);
             setupDragAndDrop();
             setupPasteListener();
         });
 
+        // ==========================================
+        // CASE TOGGLE (MAYÚSCULAS / minúsculas)
+        // ==========================================
+        function formatByCase(str) {
+            if (!str) return '';
+            return currentTextCase === 'lower' ? String(str).toLowerCase() : String(str).toUpperCase();
+        }
+
+        function setTextCase(mode) {
+            currentTextCase = mode === 'lower' ? 'lower' : 'upper';
+            applyTextCaseUI();
+            reformatOutput();
+
+            const paraRes = document.getElementById('paraclinicalResult');
+            if (paraRes && paraRes.value && !paraRes.placeholder) {
+                paraRes.value = formatByCase(paraRes.value);
+            }
+            const interRes = document.getElementById('interactionResults');
+            if (interRes && interRes.dataset.rawText) {
+                interRes.innerHTML = formatByCase(interRes.dataset.rawText).replace(/\n/g, '<br>');
+            }
+            renderManeuvers(MANEUVERS_DB);
+        }
+
+        function applyTextCaseUI() {
+            const isUpper = currentTextCase === 'upper';
+            const uBtn = document.getElementById('btn-case-upper');
+            const lBtn = document.getElementById('btn-case-lower');
+            if (uBtn && lBtn) {
+                uBtn.className = isUpper
+                    ? "px-2.5 py-1 rounded-md bg-sky-600 text-white transition"
+                    : "px-2.5 py-1 rounded-md text-slate-700 hover:bg-sky-50 transition";
+                lBtn.className = !isUpper
+                    ? "px-2.5 py-1 rounded-md bg-sky-600 text-white transition"
+                    : "px-2.5 py-1 rounded-md text-slate-700 hover:bg-sky-50 transition";
+            }
+
+            document.querySelectorAll('.case-sync-upper').forEach(el => {
+                el.className = isUpper
+                    ? "case-sync-upper px-2.5 py-1 rounded-md bg-sky-600 text-white transition"
+                    : "case-sync-upper px-2.5 py-1 rounded-md text-slate-700 hover:bg-sky-100 transition";
+            });
+            document.querySelectorAll('.case-sync-lower').forEach(el => {
+                el.className = !isUpper
+                    ? "case-sync-lower px-2.5 py-1 rounded-md bg-sky-600 text-white transition"
+                    : "case-sync-lower px-2.5 py-1 rounded-md text-slate-700 hover:bg-sky-100 transition";
+            });
+
+            document.querySelectorAll('.cie-sample-text').forEach(el => {
+                el.textContent = formatByCase(el.textContent);
+            });
+        }
+
+        // ==========================================
+        // DEVICE DETECTION & INSTALL HELPERS
+        // ==========================================
+        function detectInitialDevice() {
+            const ua = navigator.userAgent || '';
+            const labelEl = document.getElementById('detectedDeviceLabel');
+            if (/iPhone|iPad|iPod/i.test(ua)) {
+                if (labelEl) labelEl.textContent = 'iPhone / iPad';
+                selectDeviceGuide('iphone');
+            } else if (/Android/i.test(ua)) {
+                if (labelEl) labelEl.textContent = 'Android';
+                selectDeviceGuide('android');
+            } else {
+                if (labelEl) labelEl.textContent = 'Computador / Laptop';
+                selectDeviceGuide('pc');
+            }
+        }
+
+        function selectDeviceGuide(device) {
+            const guide = DEVICE_GUIDES[device] || DEVICE_GUIDES.pc;
+            document.querySelectorAll('.dev-pill').forEach(btn => {
+                btn.className = "dev-pill py-2 px-2 rounded-lg text-sky-900 hover:bg-white transition flex items-center justify-center gap-1.5";
+            });
+            const active = document.getElementById(`devBtn-${device}`);
+            if (active) {
+                active.className = "dev-pill py-2 px-2 rounded-lg bg-sky-600 text-white shadow-sm transition flex items-center justify-center gap-1.5";
+            }
+            const titleEl = document.getElementById('deviceStepsTitle');
+            const bodyEl = document.getElementById('deviceStepsBody');
+            if (titleEl) titleEl.innerHTML = guide.title;
+            if (bodyEl) bodyEl.innerHTML = guide.body;
+        }
+
+        function registerPWAFeatures() {
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                showToast("App lista para instalar en tu dispositivo.");
+            });
+
+            const manifest = {
+                name: "MedAssist · Medical Solutions",
+                short_name: "MedAssist",
+                start_url: ".",
+                display: "standalone",
+                background_color: "#0f172a",
+                theme_color: "#0f172a",
+                description: "Asistente de Consulta Externa y Optimizador Clínico by EPamar"
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+            const manifestURL = URL.createObjectURL(blob);
+            const link = document.createElement('link');
+            link.rel = 'manifest';
+            link.href = manifestURL;
+            document.head.appendChild(link);
+        }
+
+        async function triggerAppInstall() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                await deferredPrompt.userChoice;
+                deferredPrompt = null;
+            } else {
+                toggleModal('helpModal');
+            }
+        }
+
+        function downloadStandaloneHTML() {
+            const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'MedAssist-Medical-Solutions.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("Copia HTML descargada.");
+        }
+
+        // ==========================================
+        // SETTINGS, STATS & MULTI-AI FALLBACK
+        // ==========================================
+        function loadSettings() {
+            const geminiKey = localStorage.getItem('medassist_gemini_key') || '';
+            const fallbackKey = localStorage.getItem('medassist_fallback_key') || '';
+            const fallbackModel = localStorage.getItem('medassist_fallback_model') || 'google/gemini-2.0-flash-exp:free';
+
+            document.getElementById('apiKeyInput').value = geminiKey;
+            document.getElementById('fallbackApiKeyInput').value = fallbackKey;
+            document.getElementById('fallbackModelInput').value = fallbackModel;
+            updateEngineBadge(geminiKey ? 'Gemini' : (fallbackKey ? 'Respaldo Listo' : 'Multi-IA Listo'));
+        }
+
+        function saveSettings() {
+            const geminiKey = document.getElementById('apiKeyInput').value.trim();
+            const fallbackKey = document.getElementById('fallbackApiKeyInput').value.trim();
+            const fallbackModel = document.getElementById('fallbackModelInput').value.trim() || 'google/gemini-2.0-flash-exp:free';
+
+            localStorage.setItem('medassist_gemini_key', geminiKey);
+            localStorage.setItem('medassist_fallback_key', fallbackKey);
+            localStorage.setItem('medassist_fallback_model', fallbackModel);
+
+            updateEngineBadge(geminiKey ? 'Gemini + Respaldo' : (fallbackKey ? 'Respaldo Activo' : 'Multi-IA Listo'));
+            toggleModal('settingsModal');
+            showToast("Configuración guardada en este navegador.");
+        }
+
+        function recordUsage(imageCount = 0) {
+            const q = parseInt(localStorage.getItem('medassist_stat_queries') || '0', 10) + 1;
+            const im = parseInt(localStorage.getItem('medassist_stat_images') || '0', 10) + imageCount;
+            localStorage.setItem('medassist_stat_queries', String(q));
+            localStorage.setItem('medassist_stat_images', String(im));
+            updateUsageStatsUI();
+        }
+
+        function updateUsageStatsUI() {
+            const qEl = document.getElementById('statQueriesCount');
+            const imEl = document.getElementById('statImagesCount');
+            if (qEl) qEl.textContent = localStorage.getItem('medassist_stat_queries') || '0';
+            if (imEl) imEl.textContent = localStorage.getItem('medassist_stat_images') || '0';
+        }
+
+        function resetLocalStats() {
+            localStorage.setItem('medassist_stat_queries', '0');
+            localStorage.setItem('medassist_stat_images', '0');
+            updateUsageStatsUI();
+            showToast("Contador local reiniciado.");
+        }
+
+        function updateEngineBadge(label) {
+            const el = document.getElementById('activeEngineLabel');
+            if (el) el.textContent = label;
+        }
+
+        async function callAIWithFallback({ prompt, images = [], jsonMode = false }) {
+            const geminiKey = document.getElementById('apiKeyInput').value.trim();
+            const fallbackKey = document.getElementById('fallbackApiKeyInput').value.trim();
+            const fallbackModel = document.getElementById('fallbackModelInput').value.trim() || 'google/gemini-2.0-flash-exp:free';
+
+            if (!geminiKey && !fallbackKey) {
+                throw new Error("NO_API_KEY");
+            }
+
+            if (geminiKey) {
+                try {
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`;
+                    const parts = [{ text: prompt }];
+                    for (const img of images) {
+                        parts.push({ inlineData: { mimeType: img.mimeType, data: img.base64 } });
+                    }
+
+                    const payload = { contents: [{ role: "user", parts }] };
+                    if (jsonMode) payload.generationConfig = { responseMimeType: "application/json" };
+
+                    const res = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!res.ok) throw new Error(`GEMINI_HTTP_${res.status}`);
+                    const data = await res.json();
+                    const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!text) throw new Error("GEMINI_EMPTY");
+
+                    recordUsage(images.length);
+                    updateEngineBadge("Gemini 2.5 Flash");
+                    return text;
+                } catch (err) {
+                    console.warn("Fallo en Gemini, intentando respaldo:", err.message);
+                }
+            }
+
+            if (fallbackKey) {
+                const contentParts = [{ type: "text", text: prompt }];
+                for (const img of images) {
+                    contentParts.push({
+                        type: "image_url",
+                        image_url: { url: `data:${img.mimeType};base64,${img.base64}` }
+                    });
+                }
+
+                const body = {
+                    model: fallbackModel,
+                    messages: [{ role: "user", content: images.length > 0 ? contentParts : prompt }]
+                };
+                if (jsonMode) body.response_format = { type: "json_object" };
+
+                const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${fallbackKey}`
+                    },
+                    body: JSON.stringify(body)
+                });
+
+                if (!res.ok) throw new Error(`FALLBACK_HTTP_${res.status}`);
+                const data = await res.json();
+                const text = data.choices?.[0]?.message?.content;
+                if (!text) throw new Error("FALLBACK_EMPTY");
+
+                recordUsage(images.length);
+                updateEngineBadge(`Respaldo (${fallbackModel.split('/').pop()})`);
+                return text;
+            }
+
+            throw new Error("ALL_PROVIDERS_FAILED");
+        }
+
+        function extractJSONBlock(rawText) {
+            const cleaned = rawText.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+            return JSON.parse(cleaned);
+        }
+
+        // ==========================================
+        // NAVIGATION & UI HELPERS
+        // ==========================================
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
             document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -462,6 +956,8 @@
             if (activeBtn) {
                 activeBtn.classList.add('active', 'text-sky-700', 'bg-sky-50', 'border-sky-100', 'shadow-sm');
             }
+            const mobileSel = document.getElementById('mobileTabSelect');
+            if (mobileSel && mobileSel.value !== tabId) mobileSel.value = tabId;
         }
 
         function toggleModal(modalId) {
@@ -538,16 +1034,16 @@
             prompt.classList.add('hidden');
             container.classList.remove('hidden');
             grid.innerHTML = '';
-            badge.textContent = `${selectedImageFiles.length} CAPTURA(S) LISTA(S)`;
+            badge.textContent = `${selectedImageFiles.length} captura(s) lista(s)`;
 
             selectedImageFiles.forEach((file, idx) => {
                 const reader = new FileReader();
                 reader.onload = (e) => {
                     const card = document.createElement('div');
-                    card.className = 'relative group/card bg-white p-1 rounded-xl shadow-sm border border-slate-200';
+                    card.className = 'relative group/card bg-white p-1 rounded-xl shadow-sm border border-sky-200';
                     card.innerHTML = `
                         <img src="${e.target.result}" class="h-20 w-auto max-w-[150px] object-cover rounded-lg border border-slate-100">
-                        <button type="button" onclick="removeImageAtIndex(${idx}, event)" class="absolute -top-2 -right-2 bg-rose-600 hover:bg-rose-700 text-white w-5 h-5 rounded-full flex items-center justify-center text-[10px] shadow transition" title="ELIMINAR">
+                        <button type="button" onclick="removeImageAtIndex(${idx}, event)" class="absolute -top-2 -right-2 bg-sky-700 hover:bg-sky-800 text-white w-5 h-5 rounded-full flex items-center justify-center text-[10px] shadow transition" title="Eliminar">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
                     `;
@@ -557,22 +1053,39 @@
             });
         }
 
+        // ==========================================
+        // CLINICAL ACTIONS WITH VERIFICATION
+        // ==========================================
+        function requestProcessMedications() {
+            const rawText = document.getElementById('rawMedsText').value.trim();
+            if (selectedImageFiles.length === 0 && !rawText) {
+                showToast("Sube una captura o escribe el texto de la fórmula.");
+                return;
+            }
+            if (selectedImageFiles.length > 0) {
+                document.getElementById('verifyImgCount').textContent = `${selectedImageFiles.length} imagen(es)`;
+                toggleModal('verifyImageModal');
+                return;
+            }
+            processMedications();
+        }
+
+        function cancelImageAnalysis() {
+            toggleModal('verifyImageModal');
+        }
+
+        function confirmImageAnalysis() {
+            toggleModal('verifyImageModal');
+            processMedications();
+        }
+
         async function processMedications() {
             const rawText = document.getElementById('rawMedsText').value.trim();
             const loader = document.getElementById('medsLoader');
-
-            if (selectedImageFiles.length === 0 && !rawText) {
-                showToast("POR FAVOR SUBE UNA CAPTURA O ESCRIBE TEXTO.");
-                return;
-            }
-
             loader.classList.remove('hidden');
 
             try {
-                const apiKey = document.getElementById('apiKeyInput').value.trim() || "";
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-                let promptText = `EXTRAE LOS MEDICAMENTOS EN FORMATO JSON, ASEGURÁNDOTE DE NO INCLUIR DURACIONES TEMPORALES (MESES O DÍAS). TODO DEBE ESTAR EN MAYÚSCULAS:
+                let promptText = `EXTRAE LOS MEDICAMENTOS EN FORMATO JSON, ASEGURÁNDOTE DE NO INCLUIR DURACIONES TEMPORALES (MESES O DÍAS):
 {
   "medications": [
     {
@@ -587,36 +1100,30 @@
     }
   ]
 }`;
+                if (rawText) promptText += `\nTEXTO ADICIONAL:\n${rawText}`;
 
-                let contentsPart = [{ text: promptText }];
-                if (selectedImageFiles.length > 0) {
-                    for (const file of selectedImageFiles) {
-                        const base64Data = await fileToBase64(file);
-                        contentsPart.push({ inlineData: { mimeType: file.type || 'image/png', data: base64Data } });
-                    }
-                    if (rawText) contentsPart.push({ text: rawText });
-                } else {
-                    contentsPart.push({ text: rawText });
+                const imagesPayload = [];
+                for (const file of selectedImageFiles) {
+                    const base64 = await fileToBase64(file);
+                    imagesPayload.push({ mimeType: file.type || 'image/png', base64 });
                 }
 
-                const response = await fetch(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ contents: [{ role: "user", parts: contentsPart }], generationConfig: { responseMimeType: "application/json" } })
+                const aiText = await callAIWithFallback({
+                    prompt: promptText,
+                    images: imagesPayload,
+                    jsonMode: true
                 });
 
-                const result = await response.json();
-                const jsonText = result.candidates?.[0]?.content?.parts?.[0]?.text;
-
-                if (jsonText) {
-                    const parsed = JSON.parse(jsonText);
-                    currentExtractedMeds = parsed.medications || [];
-                    reformatOutput();
-                } else {
-                    showToast("NO SE PUDO EXTRAER EL LISTADO.");
-                }
+                const parsed = extractJSONBlock(aiText);
+                currentExtractedMeds = parsed.medications || [];
+                reformatOutput();
             } catch (err) {
-                showToast("ERROR AL PROCESAR CON IA.");
+                if (err.message === "NO_API_KEY") {
+                    showToast("Configura una clave API en Configuración.");
+                    toggleModal('settingsModal');
+                } else {
+                    showToast("Error al procesar con IA.");
+                }
             } finally {
                 loader.classList.add('hidden');
             }
@@ -632,43 +1139,47 @@
             if (deduplicate) {
                 const seen = new Set();
                 processedList = processedList.filter(med => {
-                    const key = `${med.name.toLowerCase().trim()}_${med.dose.toLowerCase().trim()}`;
+                    const key = `${(med.name || '').toLowerCase().trim()}_${(med.dose || '').toLowerCase().trim()}`;
                     if (seen.has(key)) return false;
                     seen.add(key);
                     return true;
                 });
             }
 
-            // Visual Summary
             const summaryBox = document.getElementById('visualSummaryBox');
             summaryBox.innerHTML = `<ul class="space-y-2">` + processedList.map(med => {
-                let routeText = (med.route || "V.O.").toUpperCase();
-                let mealText = (includeMeals && med.instructions) ? ` (${med.instructions.toUpperCase()})` : "";
-                let nameUpper = med.name.toUpperCase();
-                let doseUpper = med.dose.toUpperCase();
-                let freqUpper = med.frequency.toUpperCase();
+                const routeText = formatByCase(med.route || "V.O.");
+                const mealText = (includeMeals && med.instructions) ? ` (${formatByCase(med.instructions)})` : "";
+                const nameFmt = formatByCase(med.name || "");
+                const doseFmt = formatByCase(med.dose || "");
+                const freqFmt = formatByCase(med.frequency || "");
+                const unitFmt = formatByCase(med.unitType || "TABLETA");
                 return `<li class="flex items-start gap-1.5">
                     <i class="fa-solid fa-angle-right text-sky-500 mt-0.5"></i>
                     <div>
-                        <strong class="text-slate-900">${nameUpper} ${doseUpper}:</strong> 
-                        <span>${med.dosePerTake || '1'} ${med.unitType || 'TABLETA'} ${routeText} ${freqUpper}${mealText}.</span>
+                        <strong class="text-slate-900">${nameFmt} ${doseFmt}:</strong>
+                        <span>${med.dosePerTake || '1'} ${unitFmt} ${routeText} ${freqFmt}${mealText}.</span>
                     </div>
                 </li>`;
             }).join('') + `</ul>`;
 
-            // Formatted EMR Text in Uppercase
             const formattedItems = processedList.map(med => {
-                let name = med.name.toUpperCase().trim();
-                let dose = med.dose.toUpperCase().trim();
-                let dosePerTake = med.dosePerTake || "1";
-                let route = (med.route || "V.O.").toUpperCase();
+                const name = formatByCase((med.name || "").trim());
+                const dose = formatByCase((med.dose || "").trim());
+                const dosePerTake = med.dosePerTake || "1";
+                const route = formatByCase(med.route || "V.O.");
                 let unitStr = (med.unitType || "TABLETA").toUpperCase();
-                if (unitStr.includes('CÁPSULA') || unitStr.includes('CAPSULA')) unitStr = "CÁPSULA";
-                else if (unitStr.includes('TABLETA')) unitStr = "TAB.";
+                if (unitStr.includes('CÁPSULA') || unitStr.includes('CAPSULA')) {
+                    unitStr = formatByCase("CÁPSULA");
+                } else if (unitStr.includes('TABLETA')) {
+                    unitStr = formatByCase("TAB.");
+                } else {
+                    unitStr = formatByCase(unitStr);
+                }
 
-                let parts = [`${name} ${dose}`, `${dosePerTake} ${unitStr} ${route}`];
-                if (med.frequency) parts.push(med.frequency.toUpperCase());
-                if (includeMeals && med.instructions) parts.push(med.instructions.toUpperCase());
+                const parts = [`${name} ${dose}`, `${dosePerTake} ${unitStr} ${route}`];
+                if (med.frequency) parts.push(formatByCase(med.frequency));
+                if (includeMeals && med.instructions) parts.push(formatByCase(med.instructions));
                 return parts.join(" ");
             });
 
@@ -678,7 +1189,7 @@
         function setPreset(style) {
             currentPresetStyle = style;
             document.querySelectorAll('.preset-chip').forEach(btn => {
-                btn.className = "preset-chip px-3 py-1.5 rounded-lg border bg-white text-slate-700 border-slate-300 font-medium hover:bg-slate-100 transition";
+                btn.className = "preset-chip px-3 py-1.5 rounded-lg border bg-white text-slate-700 border-sky-200 font-medium hover:bg-sky-50 transition";
             });
             document.getElementById(`btn-preset-${style}`).className = "preset-chip px-3 py-1.5 rounded-lg border bg-sky-600 text-white border-sky-600 font-medium transition";
             reformatOutput();
@@ -688,16 +1199,13 @@
             const input = document.getElementById('paraclinicalInput').value.trim();
             const resultBox = document.getElementById('paraclinicalResult');
             if (!input) return;
-            resultBox.value = "SINTETIZANDO...";
+            resultBox.value = formatByCase("Sintetizando...");
             try {
-                const apiKey = document.getElementById('apiKeyInput').value.trim() || "";
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-                const prompt = `GENERA UNA SÍNTESIS CLÍNICA BREVE Y TÉCNICA EN MAYÚSCULAS PARA LA HISTORIA CLÍNICA A PARTIR DE ESTE REPORTE:\n${input}`;
-                const res = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) });
-                const data = await res.json();
-                resultBox.value = data.candidates?.[0]?.content?.parts?.[0]?.text.toUpperCase() || "ERROR.";
+                const prompt = `GENERA UNA SÍNTESIS CLÍNICA BREVE Y TÉCNICA PARA HISTORIA CLÍNICA A PARTIR DE ESTE REPORTE:\n${input}`;
+                const text = await callAIWithFallback({ prompt });
+                resultBox.value = formatByCase(text);
             } catch (err) {
-                resultBox.value = "ERROR DE CONEXIÓN.";
+                resultBox.value = formatByCase(err.message === "NO_API_KEY" ? "Configura una clave API en Configuración." : "Error de conexión.");
             }
         }
 
@@ -705,22 +1213,22 @@
             const query = document.getElementById('cieSearchInput').value.trim();
             const container = document.getElementById('cieResultsContainer');
             if (!query) return;
-            container.innerHTML = `<p class="col-span-2 text-xs text-slate-500 italic">BUSCANDO...</p>`;
+            container.innerHTML = `<p class="col-span-2 text-xs text-slate-500 italic">${formatByCase("Buscando...")}</p>`;
             try {
-                const apiKey = document.getElementById('apiKeyInput').value.trim() || "";
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-                const prompt = `PROPORCIONA CÓDIGOS CIE-10 EN MAYÚSCULAS PARA: "${query}". JSON:\n{"codes": [{"code": "I10X", "description": "HIPERTENSION"}]}`;
-                const res = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } }) });
-                const data = await res.json();
-                const parsed = JSON.parse(data.candidates?.[0]?.content?.parts?.[0]?.text);
-                container.innerHTML = parsed.codes.map(c => `
-                    <div class="p-3 border border-slate-200 rounded-xl bg-slate-50 hover:bg-indigo-50/50 transition cursor-pointer" onclick="copyCIE('${c.code}', '${c.description}')">
-                        <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-bold font-mono px-2 py-0.5 rounded mr-2">${c.code}</span>
-                        <span class="text-xs font-semibold text-slate-800 uppercase">${c.description}</span>
+                const prompt = `PROPORCIONA CÓDIGOS CIE-10 PARA: "${query}". JSON:\n{"codes": [{"code": "I10X", "description": "HIPERTENSION"}]}`;
+                const text = await callAIWithFallback({ prompt, jsonMode: true });
+                const parsed = extractJSONBlock(text);
+                container.innerHTML = (parsed.codes || []).map(c => {
+                    const descFmt = formatByCase(c.description);
+                    return `
+                    <div class="p-3 border border-slate-200 rounded-xl bg-slate-50 hover:bg-sky-50/60 transition cursor-pointer" onclick="copyCIE('${c.code}', '${descFmt.replace(/'/g, "\\'")}')">
+                        <span class="inline-block bg-sky-100 text-sky-900 text-xs font-bold font-mono px-2 py-0.5 rounded mr-2">${c.code}</span>
+                        <span class="text-xs font-semibold text-slate-800">${descFmt}</span>
                     </div>
-                `).join('');
+                `;
+                }).join('');
             } catch (err) {
-                container.innerHTML = `<p class="col-span-2 text-xs text-rose-500">ERROR EN BÚSQUEDA.</p>`;
+                container.innerHTML = `<p class="col-span-2 text-xs text-sky-800">${err.message === "NO_API_KEY" ? "Configura una clave API en Configuración." : "Error en búsqueda."}</p>`;
             }
         }
 
@@ -728,36 +1236,34 @@
             const meds = document.getElementById('interactionMedsInput').value.trim();
             const box = document.getElementById('interactionResults');
             if (!meds) return;
-            box.innerHTML = `<p class="text-xs text-slate-500 italic">ANALIZANDO...</p>`;
+            box.innerHTML = `<p class="text-xs text-slate-500 italic">Analizando...</p>`;
             try {
-                const apiKey = document.getElementById('apiKeyInput').value.trim() || "";
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-                const prompt = `ANALIZA EN MAYÚSCULAS LAS SIGUIENTES INTERACCIONES FARMACOLÓGICAS:\n${meds}`;
-                const res = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) });
-                const data = await res.json();
-                box.innerHTML = data.candidates?.[0]?.content?.parts?.[0]?.text.toUpperCase().replace(/\n/g, '<br>') || "SIN RESULTADOS.";
+                const prompt = `ANALIZA LAS SIGUIENTES INTERACCIONES FARMACOLÓGICAS DE FORMA CLARA:\n${meds}`;
+                const text = await callAIWithFallback({ prompt });
+                box.dataset.rawText = text;
+                box.innerHTML = formatByCase(text).replace(/\n/g, '<br>');
             } catch (err) {
-                box.innerHTML = "ERROR.";
+                box.innerHTML = err.message === "NO_API_KEY" ? "Configura una clave API en Configuración." : "Error al analizar.";
             }
         }
 
         function renderManeuvers(items) {
             document.getElementById('maneuversGrid').innerHTML = items.map(m => `
-                <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/70 hover:shadow-md transition space-y-3 flex flex-col justify-between uppercase">
+                <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/70 hover:shadow-md transition space-y-3 flex flex-col justify-between">
                     <div class="space-y-2">
-                        <div class="flex items-center justify-between">
-                            <h4 class="font-bold text-sm text-slate-900">${m.name}</h4>
-                            <span class="text-[10px] bg-rose-100 text-rose-800 font-semibold px-2.5 py-0.5 rounded-full">${m.system}</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <h4 class="font-bold text-sm text-slate-900">${formatByCase(m.name)}</h4>
+                            <span class="text-[10px] bg-sky-100 text-sky-900 font-semibold px-2.5 py-0.5 rounded-full flex-shrink-0">${formatByCase(m.system)}</span>
                         </div>
-                        <p class="text-xs text-slate-600"><strong>TÉCNICA:</strong> ${m.technique}</p>
-                        <p class="text-xs text-slate-600"><strong>INTERPRETACIÓN:</strong> ${m.interpretation}</p>
+                        <p class="text-xs text-slate-600"><strong>${formatByCase("Técnica")}:</strong> ${formatByCase(m.technique)}</p>
+                        <p class="text-xs text-slate-600"><strong>${formatByCase("Interpretación")}:</strong> ${formatByCase(m.interpretation)}</p>
                     </div>
-                    <div class="bg-white border border-slate-200 rounded-xl p-2.5 space-y-1">
-                        <div class="flex items-center justify-between text-[10px] font-bold text-slate-500 uppercase">
-                            <span>TEXTO HC:</span>
-                            <button onclick="copyToClipboardRaw('${m.emrSnippet.replace(/'/g, "\\'")}')" class="text-rose-600 hover:text-rose-800 font-semibold">COPIAR</button>
+                    <div class="bg-white border border-sky-100 rounded-xl p-2.5 space-y-1">
+                        <div class="flex items-center justify-between text-[10px] font-bold text-sky-900">
+                            <span>${formatByCase("Texto HC")}:</span>
+                            <button type="button" onclick="copyToClipboardRaw('${formatByCase(m.emrSnippet).replace(/'/g, "\\'")}')" class="text-sky-600 hover:text-sky-800 font-semibold">${formatByCase("Copiar")}</button>
                         </div>
-                        <p class="text-xs font-mono text-slate-700 bg-slate-50 p-1.5 rounded border border-slate-100">${m.emrSnippet}</p>
+                        <p class="text-xs font-mono text-slate-700 bg-slate-50 p-1.5 rounded border border-slate-100">${formatByCase(m.emrSnippet)}</p>
                     </div>
                 </div>
             `).join('');
@@ -771,13 +1277,13 @@
         function copyFormattedText() {
             copyToClipboardRaw(document.getElementById('formattedResult').value);
             const btn = document.getElementById('copyBtnText');
-            btn.innerText = "¡COPIADO!";
-            setTimeout(() => { btn.innerText = "COPIAR TEXTO"; }, 2000);
+            btn.innerText = "¡Copiado!";
+            setTimeout(() => { btn.innerText = "Copiar texto"; }, 2000);
         }
 
         function copyCIE(code, desc) {
             copyToClipboardRaw(`${code} - ${desc}`);
-            showToast(`CIE-10 ${code} COPIADO.`);
+            showToast(`CIE-10 ${code} copiado.`);
         }
 
         function copyToClipboard(id) {
@@ -791,7 +1297,7 @@
             textarea.select();
             document.execCommand('copy');
             document.body.removeChild(textarea);
-            showToast("COPIADO AL PORTAPAPELES.");
+            showToast("Copiado al portapapeles.");
         }
 
         function fileToBase64(file) {
@@ -805,7 +1311,7 @@
 
         function showToast(msg) {
             const toast = document.createElement('div');
-            toast.className = 'fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg z-50 border border-slate-700 uppercase';
+            toast.className = 'fixed bottom-5 right-5 bg-slate-900 text-sky-100 text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg z-50 border border-sky-800';
             toast.innerText = msg;
             document.body.appendChild(toast);
             setTimeout(() => toast.remove(), 3000);
